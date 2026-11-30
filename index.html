@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#efc943">
+  <meta name="description" content="ЛЭТИ — интерактивная карта комфортных пространств и студенческое сообщество.">
+  <title>ЛЭТИ — найди своё место</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antic&family=Istok+Web:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="site-wrap">
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="ЛЭТИ — на главную">
+        <span class="brand-mark">ЛЭТИ</span>
+        <span class="brand-name">Люди. Эмпатия.<br>Технологии. Инклюзия.</span>
+      </a>
+      <p class="topline">Найди своё место.<br>Найди своих людей.</p>
+    </header>
+
+    <main id="app">
+      <section class="page is-active" id="mainPage" data-page="main">
+        <div class="home-hero">
+          <div class="home-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Пространство ЛЭТИ</p>
+            <h1>У каждого<br>есть <span class="highlight">своё место.</span></h1>
+            <p class="lead">Карта кафе и коворкингов, атмосфера вокруг и возможность найти компанию для учёбы, отдыха или разговора.</p>
+            <div class="hero-actions">
+              <a class="button button-dark" href="#coworkings">Найти пространство <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#about">О проекте <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-label="Геометрическая композиция в цветах проекта">
+            <div class="art-caption">ЛЮДИ · ЭМПАТИЯ<br>ТЕХНОЛОГИИ · ИНКЛЮЗИЯ</div>
+            <div class="art-yellow"></div>
+            <div class="art-green"></div>
+            <div class="art-grey"></div>
+            <div class="art-arrow">↘</div>
+            <div class="art-star">✳</div>
+            <div class="art-triangle"></div>
+            <div class="art-blue"></div>
+            <div class="art-small-note">НЕ НУЖНО<br>ПОДСТРАИВАТЬСЯ</div>
+          </div>
+        </div>
+
+        <div class="home-intro-row">
+          <h2>Выбирай место<br>по своему настроению.</h2>
+          <p>Посмотри, насколько здесь светло, шумно и людно. Данные в этой версии — демонстрационные: мы показываем, как будет работать карта, а не выдаём примерные значения за реальные замеры.</p>
+        </div>
+
+        <div class="entry-grid">
+          <a class="entry-card entry-yellow" href="#cafes">
+            <span class="entry-symbol" aria-hidden="true">☕</span>
+            <span class="entry-title">Кафе рядом</span>
+            <span class="entry-description">Перерыв, кофе и место для встречи.</span>
+            <span class="entry-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="entry-card entry-green" href="#coworkings">
+            <span class="entry-symbol" aria-hidden="true">▦</span>
+            <span class="entry-title">Коворкинги</span>
+            <span class="entry-description">Тихо поработать или собраться вместе.</span>
+            <span class="entry-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="entry-card entry-white" href="#map">
+            <span class="entry-symbol" aria-hidden="true">⌖</span>
+            <span class="entry-title">Карта кампуса</span>
+            <span class="entry-description">Посмотри, где находятся пространства.</span>
+            <span class="entry-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="entry-card entry-blue" href="#chat">
+            <span class="entry-symbol" aria-hidden="true">✳</span>
+            <span class="entry-title">Общий чат</span>
+            <span class="entry-description">Найди компанию для учёбы и досуга.</span>
+            <span class="entry-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="entry-card entry-grey" href="#about">
+            <span class="entry-symbol" aria-hidden="true">↗</span>
+            <span class="entry-title">О проекте</span>
+            <span class="entry-description">Зачем мы создаём эту карту.</span>
+            <span class="entry-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="home-bottom">
+          <div class="home-bottom-mark">Л</div>
+          <div>
+            <p class="eyebrow">ЛЭТИ · СТУДЕНЧЕСКАЯ ИНИЦИАТИВА</p>
+            <h2>Комфортная среда<br>начинается с внимания друг к другу.</h2>
+          </div>
+          <a href="#about" class="round-link" aria-label="Подробнее о проекте">↗</a>
+        </div>
+      </section>
+
+      <section class="page" id="cafesPage" data-page="cafes">
+        <div class="page-heading heading-split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Вокруг университета</p>
+            <h1>Кафе <span class="highlight">рядом.</span></h1>
+            <p class="lead">Выбери не только напиток, но и подходящую атмосферу.</p>
+          </div>
+          <div class="heading-stamp">ПЕРЕРЫВ<br>ПО-ТВОЕМУ</div>
+        </div>
+
+        <div class="filter-panel">
+          <div class="filter-title">Какую атмосферу ты ищешь?</div>
+          <label class="filter-field">Освещение
+            <select id="cafeLight">
+              <option value="all">Любое</option>
+              <option value="bright">Ярко</option>
+              <option value="medium">Умеренно</option>
+              <option value="dim">Приглушённо</option>
+            </select>
+          </label>
+          <label class="filter-field">Шум
+            <select id="cafeNoise">
+              <option value="all">Любой</option>
+              <option value="quiet">Тихо</option>
+              <option value="moderate">Умеренно</option>
+              <option value="loud">Шумно</option>
+            </select>
+          </label>
+          <label class="filter-field">Люди
+            <select id="cafeCrowd">
+              <option value="all">Неважно</option>
+              <option value="few">Свободно</option>
+              <option value="medium">Умеренно</option>
+              <option value="busy">Многолюдно</option>
+            </select>
+          </label>
+          <button class="filter-reset" id="resetCafeFilters" type="button">Сбросить</button>
+        </div>
+
+        <div class="catalog-layout">
+          <div>
+            <div class="results-line"><span id="cafeCount">Кафе</span><span class="demo-label">ДЕМО-ДАННЫЕ</span></div>
+            <div class="place-grid" id="cafeGrid"></div>
+          </div>
+          <aside class="place-detail" id="cafeDetail" aria-live="polite"></aside>
+        </div>
+        <p class="data-note">Уровень шума, освещения и загруженности пока условный. Перед запуском пилота эти сведения будут собираться и регулярно проверяться волонтёрами.</p>
+      </section>
+
+      <section class="page" id="coworkingsPage" data-page="coworkings">
+        <div class="page-heading heading-split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Внутри ЛЭТИ</p>
+            <h1>Места для<br><span class="highlight">своего ритма.</span></h1>
+            <p class="lead">Коворкинги, читальные залы и зоны отдыха — выбирай по свету, шуму и загруженности.</p>
+          </div>
+          <div class="heading-stamp stamp-green">УЧЁБА<br>И ОТДЫХ</div>
+        </div>
+
+        <div class="filter-panel">
+          <div class="filter-title">Подбери пространство</div>
+          <label class="filter-field">Освещение
+            <select id="workLight">
+              <option value="all">Любое</option>
+              <option value="bright">Ярко</option>
+              <option value="medium">Умеренно</option>
+              <option value="dim">Приглушённо</option>
+            </select>
+          </label>
+          <label class="filter-field">Шум
+            <select id="workNoise">
+              <option value="all">Любой</option>
+              <option value="quiet">Тихо</option>
+              <option value="moderate">Умеренно</option>
+              <option value="loud">Шумно</option>
+            </select>
+          </label>
+          <label class="filter-field">Люди
+            <select id="workCrowd">
+              <option value="all">Неважно</option>
+              <option value="few">Свободно</option>
+              <option value="medium">Умеренно</option>
+              <option value="busy">Многолюдно</option>
+            </select>
+          </label>
+          <button class="filter-reset" id="resetWorkFilters" type="button">Сбросить</button>
+        </div>
+
+        <div class="catalog-layout">
+          <div>
+            <div class="results-line"><span id="workCount">Пространства</span><span class="demo-label">ДЕМО-ДАННЫЕ</span></div>
+            <div class="place-grid" id="workGrid"></div>
+          </div>
+          <aside class="place-detail" id="workDetail" aria-live="polite"></aside>
+        </div>
+        <p class="data-note">Точки и сенсорные характеристики на странице приведены для демонстрации интерфейса. Они не являются официальной схемой помещений или результатами измерений.</p>
+      </section>
+
+      <section class="page" id="mapPage" data-page="map">
+        <div class="page-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Ориентируйся в кампусе</p>
+          <h1>Карта <span class="highlight">ЛЭТИ.</span></h1>
+          <p class="lead">Схема помогает понять, где находятся пространства. Нажми на точку, чтобы посмотреть её описание.</p>
+        </div>
+
+        <div class="map-layout">
+          <div class="campus-map">
+            <div class="map-topline"><span>СХЕМА КАМПУСА</span><span>УСЛОВНЫЕ ТОЧКИ</span></div>
+            <svg class="campus-svg" viewBox="0 0 760 510" role="group" aria-label="Схема корпусов и пространств ЛЭТИ">
+              <path class="map-ground" d="M32 356 238 48 684 146 718 390 433 478 76 447Z"></path>
+              <path class="map-road" d="M48 383 240 72M88 449 701 380M189 477 687 167"></path>
+              <path class="map-path" d="M110 342 283 130 582 203 623 365 389 427 156 402Z"></path>
+              <path class="map-lawn" d="M260 252 375 197 464 259 411 342 289 333Z"></path>
+              <g class="map-building building-a"><polygon points="115,129 220,78 283,112 175,171"></polygon><text x="192" y="126">1 / 2</text></g>
+              <g class="map-building building-b"><polygon points="332,78 464,119 424,171 294,132"></polygon><text x="378" y="127">3</text></g>
+              <g class="map-building building-c"><polygon points="506,178 622,220 574,281 464,237"></polygon><text x="548" y="232">5</text></g>
+              <g class="map-building building-d"><polygon points="292,365 419,375 459,428 330,416"></polygon><text x="372" y="405">7</text></g>
+              <g class="map-building building-e"><polygon points="500,334 594,317 627,358 536,382"></polygon><text x="563" y="356">4</text></g>
+              <g class="map-tree"><circle cx="92" cy="260" r="20"></circle><circle cx="119" cy="273" r="15"></circle><circle cx="650" cy="290" r="22"></circle><circle cx="668" cy="319" r="14"></circle><circle cx="240" cy="390" r="17"></circle><circle cx="255" cy="410" r="12"></circle></g>
+              <g class="map-point is-selected" data-map-item="reading" tabindex="0" role="button" aria-label="Читальный зал">
+                <circle class="point-halo" cx="197" cy="194" r="22"></circle><circle class="point-core" cx="197" cy="194" r="10"></circle><text x="216" y="190">Читальный зал</text>
+              </g>
+              <g class="map-point" data-map-item="study" tabindex="0" role="button" aria-label="Зона совместной учёбы">
+                <circle class="point-halo" cx="376" cy="190" r="22"></circle><circle class="point-core" cx="376" cy="190" r="10"></circle><text x="394" y="186">Совместная учёба</text>
+              </g>
+              <g class="map-point" data-map-item="rest" tabindex="0" role="button" aria-label="Зона отдыха">
+                <circle class="point-halo" cx="558" cy="288" r="22"></circle><circle class="point-core" cx="558" cy="288" r="10"></circle><text x="576" y="284">Зона отдыха</text>
+              </g>
+              <g class="map-point" data-map-item="quiet" tabindex="0" role="button" aria-label="Тихий коворкинг">
+                <circle class="point-halo" cx="380" cy="350" r="22"></circle><circle class="point-core" cx="380" cy="350" r="10"></circle><text x="398" y="346">Тихий коворкинг</text>
+              </g>
+            </svg>
+            <div class="map-legend"><span><i class="legend-dot"></i> Пространство</span><span><i class="legend-block"></i> Корпус</span></div>
+          </div>
+          <aside class="map-side">
+            <div class="map-side-title"><span>ПРОСТРАНСТВА</span><span class="demo-label">4 ТОЧКИ</span></div>
+            <div class="map-place-list" id="mapPlaceList">
+              <button class="map-place is-selected" type="button" data-map-item="reading"><span class="map-place-no">1/2</span><span><b>Читальный зал</b><small>Корпус 1/2</small></span><span class="map-place-arrow">↗</span></button>
+              <button class="map-place" type="button" data-map-item="study"><span class="map-place-no">3</span><span><b>Зона совместной учёбы</b><small>Корпус 3</small></span><span class="map-place-arrow">↗</span></button>
+              <button class="map-place" type="button" data-map-item="rest"><span class="map-place-no">5</span><span><b>Зона отдыха</b><small>Корпус 5</small></span><span class="map-place-arrow">↗</span></button>
+              <button class="map-place" type="button" data-map-item="quiet"><span class="map-place-no">7</span><span><b>Тихий коворкинг</b><small>Корпус 7</small></span><span class="map-place-arrow">↗</span></button>
+            </div>
+            <div class="map-selected" id="mapSelected" aria-live="polite"></div>
+            <p class="data-note">Карта схематичная и не предназначена для точной навигации по зданиям.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="chatPage" data-page="chat">
+        <div class="page-heading heading-split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Студенческое сообщество</p>
+            <h1>Можно <span class="highlight">поговорить.</span></h1>
+            <p class="lead">Общий чат для поиска компании, совместной учёбы и небольших планов после пар.</p>
+          </div>
+          <div class="heading-stamp stamp-blue">ТЫ НЕ<br>ОДИН</div>
+        </div>
+
+        <div class="chat-layout">
+          <div class="chat-board">
+            <div class="chat-board-head">
+              <div><span class="chat-live-dot"></span><b>Общий чат ЛЭТИ</b><small>Открытое пространство для студентов</small></div>
+              <span class="chat-demo">ЛОКАЛЬНЫЙ ПРОТОТИП</span>
+            </div>
+            <div class="message-list" id="messageList" aria-live="polite"></div>
+            <form class="chat-form" id="chatForm">
+              <label class="visually-hidden" for="chatInput">Текст сообщения</label>
+              <input id="chatInput" type="text" maxlength="400" placeholder="Напиши сообщение..." autocomplete="off" required>
+              <button class="send-button" type="submit" aria-label="Отправить сообщение">↗</button>
+            </form>
+            <div class="chat-footnote">Сообщения сохраняются только в этом браузере. Другие посетители сайта их не увидят, пока не подключён сервер чата.</div>
+          </div>
+          <aside class="chat-aside">
+            <div class="chat-aside-symbol">✳</div>
+            <h2>Найди компанию<br>на сегодня.</h2>
+            <p>Можно написать, что ты ищешь: партнёра для подготовки к контрольной, компанию для настольной игры или просто собеседника на перемене.</p>
+            <div class="suggestions">
+              <button type="button" data-suggestion="Кто хочет вместе позаниматься после пар?">Позаниматься вместе</button>
+              <button type="button" data-suggestion="Есть желающие сыграть в UNO или Бункер?">Сыграть в настолки</button>
+              <button type="button" data-suggestion="Кто-нибудь хочет выпить кофе и поболтать?">Выпить кофе</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="aboutPage" data-page="about">
+        <div class="page-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Люди. Эмпатия. Технологии. Инклюзия.</p>
+          <h1>Найди своё место.<br><span class="highlight">Найди своих людей.</span></h1>
+          <p class="lead about-lead">Мы создаём студенческую карту, которая помогает находить комфортные пространства и легче знакомиться с людьми вокруг.</p>
+        </div>
+
+        <div class="about-manifesto">
+          <div class="manifesto-symbol">Л</div>
+          <div><p class="eyebrow">НАША ИДЕЯ</p><h2>Комфорт — не привилегия.<br>Это часть университетской среды.</h2></div>
+        </div>
+
+        <div class="about-columns">
+          <article class="about-block">
+            <span class="about-index">01</span>
+            <h3>Пространство</h3>
+            <p>Показываем кафе, коворкинги, зоны отдыха и читальные залы. У каждого места будут понятные характеристики: освещение, шум, загруженность, свободные места и розетки.</p>
+          </article>
+          <article class="about-block">
+            <span class="about-index">02</span>
+            <h3>Общение</h3>
+            <p>Помогаем найти людей с похожими интересами и планами. Можно предложить вместе учиться, сыграть в настольную игру или просто поговорить.</p>
+          </article>
+          <article class="about-block">
+            <span class="about-index">03</span>
+            <h3>Добровольность</h3>
+            <p>Отметки о посещении добровольны и ограничены по времени. Режим «Инкогнито» позволяет учитывать присутствие в общей загруженности, не показывая профиль.</p>
+          </article>
+        </div>
+
+        <div class="about-bottom">
+          <div><p class="eyebrow">СЛЕДУЮЩИЙ ШАГ</p><h2>Собрать обратную связь<br>и проверить карту в кампусе.</h2></div>
+          <p>Сначала — небольшой пилот на нескольких пространствах ЛЭТИ и рядом расположенных кафе. Затем — уточнение данных вместе со студентами и развитие платформы.</p>
+        </div>
+        <p class="data-note">Сейчас это демонстрационный прототип. Регистрация, общая база данных, синхронизация чата и актуальные сенсорные измерения ещё не подключены.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>ЛЭТИ · ЛЮДИ. ЭМПАТИЯ. ТЕХНОЛОГИИ. ИНКЛЮЗИЯ.</span>
+      <span>Студенческая инициатива · Прототип</span>
+    </footer>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Навигация по страницам">
+    <a class="nav-item is-active" href="#main" data-nav="main"><span class="nav-icon">⌂</span><span>Главная</span></a>
+    <a class="nav-item" href="#cafes" data-nav="cafes"><span class="nav-icon">☕</span><span>Кафе</span></a>
+    <a class="nav-item" href="#coworkings" data-nav="coworkings"><span class="nav-icon">▦</span><span>Места</span></a>
+    <a class="nav-item" href="#map" data-nav="map"><span class="nav-icon">⌖</span><span>Карта</span></a>
+    <a class="nav-item" href="#chat" data-nav="chat"><span class="nav-icon">↗</span><span>Чат</span></a>
+    <a class="nav-item" href="#about" data-nav="about"><span class="nav-icon">✳</span><span>О проекте</span></a>
+  </nav>
+</body>
+</html>
