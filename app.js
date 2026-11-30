@@ -245,7 +245,7 @@ function getAnonymousName() {
   let name = localStorage.getItem(nicknameKey);
   if (!name) {
     const animal = animals[Math.floor(Math.random() * animals.length)];
-    const feminine = ["Выдра", "Панда", "Капибара", "Выдра"].includes(animal);
+    const feminine = ["Выдра", "Панда", "Капибара"].includes(animal);
     name = (feminine ? "Анонимная " : "Анонимный ") + animal;
     localStorage.setItem(nicknameKey, name);
   }
