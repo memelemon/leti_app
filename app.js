@@ -204,29 +204,25 @@ function cardMarkup(place, selected) {
 
 function detailMarkup(place, type) {
   if (!place) {
-    return '<div class="detail-kicker">НЕТ СОВПАДЕНИЙ</div><h2>Поменяй фильтры.</h2><p class="detail-description">Сейчас нет пространства с такими параметрами.</p>';
+    return '<h2>Нет совпадений</h2><p>Измени фильтры.</p>';
   }
 
-  const placeType = type === "cafe" ? "КАФЕ РЯДОМ С ЛЭТИ" : "ПРОСТРАНСТВО ЛЭТИ";
   const mapLink = type === "cafe"
-    ? `<a class="detail-link" href="${escapeHTML(place.mapUrl)}" target="_blank" rel="noopener noreferrer">Открыть на карте <span aria-hidden="true">↗</span></a>`
-    : '<a class="detail-link" href="#map">Посмотреть схему кампуса <span aria-hidden="true">↗</span></a>';
+    ? `<a class="detail-link" href="${escapeHTML(place.mapUrl)}" target="_blank" rel="noopener noreferrer">На карте ↗</a>`
+    : '<a class="detail-link" href="#map">Схема кампуса ↗</a>';
 
   return `
-    <p class="detail-kicker">${placeType}</p>
+    <p class="detail-kicker">${type === "cafe" ? "КАФЕ" : "ПРОСТРАНСТВО"}</p>
     <h2>${escapeHTML(place.name)}</h2>
     <p class="detail-address">${escapeHTML(place.address)}</p>
-    <p class="detail-description">${escapeHTML(place.description)}</p>
     <div class="detail-facts">
-      <div class="detail-fact"><small>Освещение</small><b>${escapeHTML(place.lightText)}</b></div>
+      <div class="detail-fact"><small>Свет</small><b>${escapeHTML(place.lightText)}</b></div>
       <div class="detail-fact"><small>Шум</small><b>${escapeHTML(place.noiseText)}</b></div>
-      <div class="detail-fact"><small>Загруженность</small><b>${escapeHTML(place.crowdText)}</b></div>
-      <div class="detail-fact"><small>Посетители · пример</small><b>${escapeHTML(place.people)}</b></div>
-      <div class="detail-fact"><small>Розетки · пример</small><b>${escapeHTML(place.outlets)}</b></div>
-      <div class="detail-fact"><small>Категория</small><b>${escapeHTML(place.tag)}</b></div>
+      <div class="detail-fact"><small>Люди</small><b>${escapeHTML(place.crowdText)}</b></div>
+      <div class="detail-fact"><small>Посетители · демо</small><b>${escapeHTML(place.people)}</b></div>
+      <div class="detail-fact"><small>Розетки · демо</small><b>${escapeHTML(place.outlets)}</b></div>
     </div>
     ${mapLink}
-    <p class="data-note">Все сенсорные значения и числа на этой карточке демонстрационные. Они не обновляются в реальном времени.</p>
   `;
 }
 
@@ -241,8 +237,8 @@ function renderCatalog(type) {
   const filtered = data.filter((place) => filterMatches(place, prefix));
 
   count.textContent = isCafe
-    ? `${filtered.length} из ${cafes.length} кафе`
-    : `${filtered.length} из ${workspaces.length} пространств`;
+    ? `${filtered.length} кафе`
+    : `${filtered.length} пространств`;
 
   if (!filtered.some((place) => place.id === selected)) {
     selected = filtered[0]?.id || null;
