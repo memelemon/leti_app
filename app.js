@@ -74,87 +74,16 @@ const cafes = [
 ];
 
 const workspaces = [
-  {
-    id: "reading",
-    name: "Читальный зал",
-    address: "Корпус 1/2 · условная точка",
-    noise: "quiet",
-    noiseText: "Тихо",
-    light: "dim",
-    lightText: "Приглушённо",
-    crowd: "few",
-    crowdText: "Свободно",
-    people: "12 из 28",
-    outlets: "8 розеток",
-    scene: "scene-green",
-    sceneLabel: "ЧТЕНИЕ",
-    description: "Спокойное место для самостоятельной работы, чтения и подготовки к занятиям.",
-    tag: "САМОСТОЯТЕЛЬНАЯ РАБОТА"
-  },
-  {
-    id: "study",
-    name: "Зона совместной учёбы",
-    address: "Корпус 3 · условная точка",
-    noise: "moderate",
-    noiseText: "Умеренно",
-    light: "medium",
-    lightText: "Умеренно ярко",
-    crowd: "medium",
-    crowdText: "Умеренно людно",
-    people: "10 из 20",
-    outlets: "6 розеток",
-    scene: "scene-yellow",
-    sceneLabel: "УЧЁБА",
-    description: "Для небольших групп, обсуждения задач и совместной подготовки к занятиям.",
-    tag: "РАБОТА ВМЕСТЕ"
-  },
-  {
-    id: "rest",
-    name: "Зона отдыха",
-    address: "Корпус 5 · условная точка",
-    noise: "moderate",
-    noiseText: "Умеренно",
-    light: "medium",
-    lightText: "Умеренно ярко",
-    crowd: "medium",
-    crowdText: "Умеренно людно",
-    people: "19 из 30",
-    outlets: "4 розетки",
-    scene: "scene-blue",
-    sceneLabel: "ОТДЫХ",
-    description: "Место для перерыва, встреч и настольных игр между парами.",
-    tag: "ОБЩЕНИЕ"
-  },
-  {
-    id: "quiet",
-    name: "Тихий коворкинг",
-    address: "Корпус 7 · условная точка",
-    noise: "quiet",
-    noiseText: "Тихо",
-    light: "dim",
-    lightText: "Приглушённо",
-    crowd: "few",
-    crowdText: "Свободно",
-    people: "6 из 24",
-    outlets: "9 розеток",
-    scene: "scene-grey",
-    sceneLabel: "ТИШИНА",
-    description: "Спокойное пространство для концентрации, самостоятельной работы и подготовки к занятиям.",
-    tag: "КОНЦЕНТРАЦИЯ"
-  }
+  { id:"coworking", name:"Коворкинг", address:"Корпус 5", noise:"quiet", noiseText:"Тихо", light:"medium", lightText:"Умеренно ярко", crowd:"few", crowdText:"Свободно", people:"—", outlets:"—", scene:"scene-green", sceneLabel:"КОВОРКИНГ", description:"Коворкинг для учёбы и совместной работы.", tag:"КОВОРКИНГ" },
+  { id:"busy", name:"Шумная зона", address:"Корпус 5", noise:"loud", noiseText:"Шумно", light:"medium", lightText:"Умеренно ярко", crowd:"busy", crowdText:"Многолюдно", people:"—", outlets:"—", scene:"scene-yellow", sceneLabel:"ОБЩАЯ ЗОНА", description:"Место, где можно посидеть и пообщаться. Обычно здесь много людей и шумно.", tag:"ОБЩАЯ ЗОНА" }
 ];
 
-const mapNames = {
-  reading: "Читальный зал",
-  study: "Зона совместной учёбы",
-  rest: "Зона отдыха",
-  quiet: "Тихий коворкинг"
-};
+const mapNames = { coworking:"Коворкинг", busy:"Шумная зона" };
 
 const pageNames = ["main", "cafes", "coworkings", "map", "chat", "about"];
 let selectedCafe = "uppetit";
-let selectedWorkspace = "quiet";
-let selectedMapPlace = "reading";
+let selectedWorkspace = "coworking";
+let selectedMapPlace = "coworking";
 
 const $ = (id) => document.getElementById(id);
 
@@ -212,15 +141,15 @@ function detailMarkup(place, type) {
     : '<a class="detail-link" href="#map">Схема кампуса ↗</a>';
 
   return `
-    <p class="detail-kicker">${type === "cafe" ? "КАФЕ" : "ПРОСТРАНСТВО"}</p>
+    
     <h2>${escapeHTML(place.name)}</h2>
     <p class="detail-address">${escapeHTML(place.address)}</p>
     <div class="detail-facts">
       <div class="detail-fact"><small>Свет</small><b>${escapeHTML(place.lightText)}</b></div>
       <div class="detail-fact"><small>Шум</small><b>${escapeHTML(place.noiseText)}</b></div>
       <div class="detail-fact"><small>Люди</small><b>${escapeHTML(place.crowdText)}</b></div>
-      <div class="detail-fact"><small>Посетители · демо</small><b>${escapeHTML(place.people)}</b></div>
-      <div class="detail-fact"><small>Розетки · демо</small><b>${escapeHTML(place.outlets)}</b></div>
+      <div class="detail-fact"><small>Посетители</small><b>${escapeHTML(place.people)}</b></div>
+      <div class="detail-fact"><small>Розетки</small><b>${escapeHTML(place.outlets)}</b></div>
     </div>
     ${mapLink}
   `;
@@ -266,7 +195,7 @@ function renderMapSelection(id) {
   });
 
   $("mapSelected").innerHTML = `
-    <p class="detail-kicker">КОРПУС · ${escapeHTML(place.address.split("·")[0].replace("Корпус", "").trim())}</p>
+    
     <h3>${escapeHTML(place.name)}</h3>
     <p>${escapeHTML(place.description)}</p>
     <div class="fact-row">
@@ -339,8 +268,8 @@ function renderMessages() {
     <article class="message ${message.own ? "is-own" : ""}">
       <span class="message-author">
         ${escapeHTML(message.author)}
-        ${message.demo ? '<span class="message-demo">пример</span>' : ""}
-        ${message.own ? '<span class="message-demo">только у вас</span>' : ""}
+        ${message.demo ? '' : ""}
+        ${message.own ? '' : ""}
       </span>
       <p class="message-text">${escapeHTML(message.text)}</p>
       <span class="message-time">${escapeHTML(message.time)}</span>
