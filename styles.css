@@ -891,3 +891,15 @@ html, body { width: 100%; max-width: 100%; overflow-x: clip; }
 .map-selected { display:none; }
 .bottom-nav { box-shadow:none; }
 @media (max-width:700px) { .hero-art { min-height:220px; } }
+
+/* Restore the original campus navigation map and preserve real place labels */
+.map-topline,.map-legend,.map-side-title { display:none !important; }
+.map-layout { grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr); }
+.campus-map { background:#e1e3df; padding:17px; }
+.map-building polygon { stroke:#f7f6ef; stroke-width:4; }
+.map-building text { fill:#292b26; font-size:23px; font-weight:700; text-anchor:middle; dominant-baseline:middle; }
+.map-point text { font-size:13px; }
+.map-place-list { display:grid; gap:6px; }
+.map-place { text-align:left; }
+.map-selected { display:block !important; }
+@media (max-width:760px) { .map-layout { grid-template-columns:minmax(0,1fr); } }
