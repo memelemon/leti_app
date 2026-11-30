@@ -923,3 +923,17 @@ html, body { width: 100%; max-width: 100%; overflow-x: clip; }
 @media (max-width: 760px) {
   .official-campus-map img { max-height: none; }
 }
+
+
+/* Anonymous live chat */
+.chat-live-dot.is-offline { background: #b7b7b0; }
+.chat-empty {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  padding: 24px;
+  color: var(--muted);
+  text-align: center;
+}
+.message-author { color: #33382e; }
+.chat-board-head small { font-size: 12px; }
