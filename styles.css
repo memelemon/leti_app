@@ -1045,3 +1045,40 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible {
   .entry-card:nth-child(odd),.entry-card:nth-child(even) { background:#e4e6e5; }
   .bottom-nav { background:#172a46; }
 }
+
+
+/* Main menu identity */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  text-decoration: none;
+}
+.brand-logo {
+  display: block;
+  width: clamp(150px, 20vw, 220px);
+  height: auto;
+  max-height: 58px;
+  object-fit: contain;
+  object-position: left center;
+}
+.brand-name {
+  display: block !important;
+  color: var(--ink);
+  font-family: "Istok Web", Arial, sans-serif;
+  font-size: clamp(13px, 1.25vw, 16px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+@media (max-width: 700px) {
+  .brand { gap: 12px; }
+  .brand-logo { width: 112px; max-height: 42px; }
+  .brand-name { font-size: 11px; line-height: 1.35; }
+}
+@media (max-width: 370px) {
+  .brand { gap: 8px; }
+  .brand-logo { width: 96px; }
+  .brand-name { font-size: 10px; }
+}
