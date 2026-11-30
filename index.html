@@ -196,16 +196,9 @@
       </section>
 
       <section class="page" id="mapPage" data-page="map">
-        <div class="page-heading">
-          
-          <h1>Карта <span class="highlight">ЛЭТИ.</span></h1>
-          <p class="lead">Нажми на точку, чтобы выбрать место.</p>
-        </div>
-
-        <div class="map-layout">
-          <div class="campus-map">
-            
-            <svg class="campus-svg" viewBox="0 0 760 510" role="group" aria-label="Схема корпусов и пространств ЛЭТИ">
+  <div class="page-heading"><h1>Карта <span class="highlight">ЛЭТИ.</span></h1><p class="lead">Выбери корпус или пространство.</p></div>
+  <div class="map-layout">
+    <div class="campus-map"><svg class="campus-svg" viewBox="0 0 760 510" role="group" aria-label="Схема корпусов и пространств ЛЭТИ">
               <path class="map-ground" d="M32 356 238 48 684 146 718 390 433 478 76 447Z"></path>
               <path class="map-road" d="M48 383 240 72M88 449 701 380M189 477 687 167"></path>
               <path class="map-path" d="M110 342 283 130 582 203 623 365 389 427 156 402Z"></path>
@@ -216,22 +209,29 @@
               <g class="map-building building-d"><polygon points="292,365 419,375 459,428 330,416"></polygon><text x="372" y="405">7</text></g>
               <g class="map-building building-e"><polygon points="500,334 594,317 627,358 536,382"></polygon><text x="563" y="356">4</text></g>
               <g class="map-tree"><circle cx="92" cy="260" r="20"></circle><circle cx="119" cy="273" r="15"></circle><circle cx="650" cy="290" r="22"></circle><circle cx="668" cy="319" r="14"></circle><circle cx="240" cy="390" r="17"></circle><circle cx="255" cy="410" r="12"></circle></g>
-              <g class="map-point is-selected" data-map-item="coworking" tabindex="0" role="button" aria-label="Коворкинг, корпус 5"><circle class="point-halo" cx="558" cy="288" r="22"></circle><circle class="point-core" cx="558" cy="288" r="10"></circle><text x="576" y="284">Коворкинг</text></g>
-<g class="map-point" data-map-item="busy" tabindex="0" role="button" aria-label="Шумная зона, корпус 5"><circle class="point-halo" cx="380" cy="350" r="22"></circle><circle class="point-core" cx="380" cy="350" r="10"></circle><text x="398" y="346">Шумная зона</text></g>
-            </svg>
-            
-          </div>
-          <aside class="map-side">
-            
-            <div class="map-place-list" id="mapPlaceList">
-<button class="map-place is-selected" type="button" data-map-item="coworking"><span class="map-place-no">5</span><span><b>Коворкинг</b><small>Корпус 5</small></span><span class="map-place-arrow">↗</span></button>
-<button class="map-place" type="button" data-map-item="busy"><span class="map-place-no">5</span><span><b>Шумная зона</b><small>Корпус 5 · обычно многолюдно</small></span><span class="map-place-arrow">↗</span></button>
-</div>
-            <div class="map-selected" id="mapSelected" aria-live="polite"></div>
-            
-          </aside>
-        </div>
-      </section>
+              <g class="map-point is-selected" data-map-item="uchis" tabindex="0" role="button" aria-label="Читальный зал Учись, корпус 1">
+  <circle class="point-halo" cx="197" cy="194" r="22"></circle><circle class="point-core" cx="197" cy="194" r="10"></circle><text x="216" y="190">Учись!</text>
+</g>
+<g class="map-point" data-map-item="masters" tabindex="0" role="button" aria-label="Читальный зал магистратуры, корпус 1">
+  <circle class="point-halo" cx="245" cy="205" r="18"></circle><circle class="point-core" cx="245" cy="205" r="8"></circle><text x="263" y="211">Зал 1247</text>
+</g>
+<g class="map-point" data-map-item="znai" tabindex="0" role="button" aria-label="Библиоковоркинг Знай, корпус 5">
+  <circle class="point-halo" cx="558" cy="288" r="22"></circle><circle class="point-core" cx="558" cy="288" r="10"></circle><text x="576" y="284">Знай!</text>
+</g>
+<g class="map-point" data-map-item="busy" tabindex="0" role="button" aria-label="Шумная зона, корпус 5">
+  <circle class="point-halo" cx="610" cy="300" r="18"></circle><circle class="point-core" cx="610" cy="300" r="8"></circle><text x="628" y="306">Общая зона</text>
+</g></svg></div>
+    <aside class="map-side">
+      <div class="map-place-list" id="mapPlaceList">
+        <button class="map-place is-selected" type="button" data-map-item="uchis"><span class="map-place-no">1</span><span><b>Читальный зал «Учись!»</b><small>Корпус 1 · 1113</small></span><span class="map-place-arrow">↗</span></button>
+        <button class="map-place" type="button" data-map-item="masters"><span class="map-place-no">1</span><span><b>Читальный зал</b><small>Корпус 1 · 1247</small></span><span class="map-place-arrow">↗</span></button>
+        <button class="map-place" type="button" data-map-item="znai"><span class="map-place-no">5</span><span><b>Библиоковоркинг «Знай!»</b><small>Корпус 5 · 5512</small></span><span class="map-place-arrow">↗</span></button>
+        <button class="map-place" type="button" data-map-item="busy"><span class="map-place-no">5</span><span><b>Общая зона</b><small>Корпус 5 · обычно многолюдно</small></span><span class="map-place-arrow">↗</span></button>
+      </div>
+      <div class="map-selected" id="mapSelected" aria-live="polite"></div>
+    </aside>
+  </div>
+</section>
 
       <section class="page" id="chatPage" data-page="chat">
         <div class="page-heading heading-split">
