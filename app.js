@@ -231,71 +231,126 @@ function setPage() {
   if (page === "chat") renderMessages();
 }
 
-const demoMessages = [
-  { author: "Аня", text: "Кто-нибудь хочет вместе позаниматься матанализом после пар?", time: "12:14", demo: true },
-  { author: "Илья", text: "Я бы присоединился. Можно найти тихое место в корпусе 7.", time: "12:18", demo: true },
-  { author: "Миша", text: "А есть желающие сыграть в UNO на большой перемене?", time: "12:26", demo: true }
+const animals = [
+  "Лис", "Енот", "Барсук", "Бобр", "Волк", "Ёж", "Кот", "Пёс",
+  "Заяц", "Медведь", "Сурикат", "Пингвин", "Капибара", "Панда",
+  "Выдра", "Хомяк", "Журавль", "Сыч", "Тюлень", "Лемур"
 ];
 
-const chatStorageKey = "leti-local-chat-v1";
+const chatConfig = window.LETI_CHAT_CONFIG || {};
+const chatEndpoint = (chatConfig.endpoint || "").replace(/\/$/, "");
+const nicknameKey = "leti-anonymous-name-v1";
 
-function readMessages() {
-  try {
-    const saved = localStorage.getItem(chatStorageKey);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) return parsed;
-    }
-  } catch (error) {
-    console.warn("Не удалось прочитать локальные сообщения:", error);
+function getAnonymousName() {
+  let name = localStorage.getItem(nicknameKey);
+  if (!name) {
+    const animal = animals[Math.floor(Math.random() * animals.length)];
+    const feminine = ["Выдра", "Панда", "Капибара", "Выдра"].includes(animal);
+    name = (feminine ? "Анонимная " : "Анонимный ") + animal;
+    localStorage.setItem(nicknameKey, name);
   }
-  return demoMessages.slice();
+  return name;
 }
 
-let messages = readMessages();
-
-function saveMessages() {
-  try {
-    localStorage.setItem(chatStorageKey, JSON.stringify(messages.slice(-100)));
-  } catch (error) {
-    console.warn("Не удалось сохранить сообщения в этом браузере:", error);
-  }
-}
+const anonymousName = getAnonymousName();
+let messages = [];
+let chatSocket = null;
+let reconnectTimer = null;
+let chatConnected = false;
 
 function renderMessages() {
   const list = $("messageList");
   if (!list) return;
 
-  list.innerHTML = messages.map((message) => `
-    <article class="message ${message.own ? "is-own" : ""}">
-      <span class="message-author">
-        ${escapeHTML(message.author)}
-        ${message.demo ? '' : ""}
-        ${message.own ? '' : ""}
-      </span>
-      <p class="message-text">${escapeHTML(message.text)}</p>
-      <span class="message-time">${escapeHTML(message.time)}</span>
-    </article>
-  `).join("");
+  if (!messages.length) {
+    list.innerHTML = '<div class="chat-empty">Пока сообщений нет. Начни разговор.</div>';
+    return;
+  }
+
+  list.innerHTML = messages.map((message) => {
+    const own = message.author === anonymousName;
+    const date = new Date(message.createdAt || Date.now());
+    const time = Number.isNaN(date.getTime()) ? "" : date.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+    return `
+      <article class="message ${own ? "is-own" : ""}">
+        <span class="message-author">${escapeHTML(message.author || "Анонимный участник")}</span>
+        <p class="message-text">${escapeHTML(message.text)}</p>
+        <span class="message-time">${escapeHTML(time)}</span>
+      </article>
+    `;
+  }).join("");
 
   list.scrollTop = list.scrollHeight;
 }
 
+function setChatStatus(connected, message) {
+  chatConnected = connected;
+  const status = document.querySelector(".chat-board-head small");
+  const dot = document.querySelector(".chat-live-dot");
+  if (status) status.textContent = message || (connected ? "В сети" : "Нет соединения");
+  if (dot) dot.classList.toggle("is-offline", !connected);
+}
+
+function mergeMessages(incoming) {
+  const byId = new Map(messages.map((item) => [item.id, item]));
+  incoming.forEach((item) => {
+    if (item && item.id && typeof item.text === "string") byId.set(item.id, item);
+  });
+  messages = Array.from(byId.values())
+    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
+    .slice(-200);
+  renderMessages();
+}
+
+async function loadChatHistory() {
+  if (!chatEndpoint) {
+    setChatStatus(false, "Чат ещё не подключён");
+    $("messageList").innerHTML = '<div class="chat-empty">Подключи сервер чата, чтобы начать общение.</div>';
+    return;
+  }
+  try {
+    const response = await fetch(chatEndpoint + "/messages");
+    if (!response.ok) throw new Error("History request failed");
+    const data = await response.json();
+    mergeMessages(data.messages || []);
+  } catch (error) {
+    setChatStatus(false, "Подключаемся…");
+  }
+}
+
+function connectChat() {
+  if (!chatEndpoint) return;
+  if (chatSocket && (chatSocket.readyState === WebSocket.OPEN || chatSocket.readyState === WebSocket.CONNECTING)) return;
+
+  const wsUrl = chatEndpoint.replace(/^https:/, "wss:").replace(/^http:/, "ws:") + "/ws";
+  chatSocket = new WebSocket(wsUrl);
+
+  chatSocket.addEventListener("open", () => setChatStatus(true, "В сети"));
+  chatSocket.addEventListener("message", (event) => {
+    try {
+      const data = JSON.parse(event.data);
+      if (data.type === "history") mergeMessages(data.messages || []);
+      if (data.type === "message") mergeMessages([data.message]);
+    } catch (error) {
+      console.warn("Не удалось прочитать сообщение чата", error);
+    }
+  });
+  chatSocket.addEventListener("close", () => {
+    setChatStatus(false, "Переподключение…");
+    clearTimeout(reconnectTimer);
+    reconnectTimer = setTimeout(connectChat, 3000);
+  });
+  chatSocket.addEventListener("error", () => setChatStatus(false, "Нет соединения"));
+}
+
 function sendMessage(text) {
   const value = text.trim();
-  if (!value) return;
-
-  messages.push({
-    author: "Вы",
-    text: value,
-    time: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }),
-    own: true,
-    demo: false
-  });
-
-  messages = messages.slice(-100);
-  saveMessages();
-  renderMessages();
+  if (!value || !chatSocket || chatSocket.readyState !== WebSocket.OPEN) {
+    setChatStatus(false, "Нет соединения");
+    return false;
+  }
+  chatSocket.send(JSON.stringify({ type: "message", author: anonymousName, text: value }));
+  return true;
 }
 
 function setupFilters() {
@@ -355,8 +410,7 @@ function setupInteractions() {
   $("chatForm").addEventListener("submit", (event) => {
     event.preventDefault();
     const input = $("chatInput");
-    sendMessage(input.value);
-    input.value = "";
+    if (sendMessage(input.value)) input.value = "";
     input.focus();
   });
 }
@@ -368,6 +422,8 @@ function startApp() {
   renderCatalog("work");
   renderMapSelection(selectedMapPlace);
   renderMessages();
+  loadChatHistory();
+  connectChat();
   setPage();
   window.addEventListener("hashchange", setPage);
 }
