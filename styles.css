@@ -869,3 +869,25 @@ html, body { width: 100%; max-width: 100%; overflow-x: clip; }
   .fact { font-size: 10px; }
   .detail-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+:root { --radius:0; --shadow:none; }
+.highlight { background:transparent; padding:0; box-shadow:inset 0 -0.12em var(--yellow); }
+.eyebrow,.heading-stamp,.art-caption,.art-small-note,.demo-label,.chat-demo,.chat-footnote,.detail-kicker,.data-note,.about-index,.map-topline,.map-legend,.map-side-title,.site-footer { display:none !important; }
+.topbar { margin-bottom:34px; }
+.brand-mark { width:auto; height:auto; padding:0; background:transparent; font-size:30px; }
+.brand-name,.topline { display:none !important; }
+.entry-card,.place-card,.place-detail,.bottom-nav,.nav-item { border-radius:0; box-shadow:none; }
+.entry-card:hover,.place-card:hover { transform:none; }
+.place-card { border:0; }
+.place-card.is-selected { outline:2px solid var(--green); outline-offset:-2px; }
+.place-detail { border-top:4px solid var(--yellow); }
+.filter-panel { background:transparent; border-bottom:1px solid var(--line); padding:12px 0 18px; }
+.filter-title { display:none; }
+.detail-fact small { font-size:12px; text-transform:none; letter-spacing:0; }
+.about-manifesto { background:var(--paper); border-left:6px solid var(--yellow); }
+.about-block { border-top-width:2px; }
+.home-intro-row { border-top-width:2px; }
+.home-bottom { border-left-width:4px; box-shadow:none; }
+.map-selected { display:none; }
+.bottom-nav { box-shadow:none; }
+@media (max-width:700px) { .hero-art { min-height:220px; } }
