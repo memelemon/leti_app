@@ -1,5 +1,4 @@
-// После публикации Cloudflare Worker вставь сюда его адрес.
-// Пример: endpoint: "https://leti-anonymous-chat.ТВОЙ-АККАУНТ.workers.dev"
+// Адрес опубликованного Cloudflare Worker с Durable Object чата.
 window.LETI_CHAT_CONFIG = {
-  endpoint: ""
+  endpoint: "https://leti-app.escapemmlmn.workers.dev"
 };
