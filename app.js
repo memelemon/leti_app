@@ -74,16 +74,100 @@ const cafes = [
 ];
 
 const workspaces = [
-  { id:"coworking", name:"Коворкинг", address:"Корпус 5", noise:"quiet", noiseText:"Тихо", light:"medium", lightText:"Умеренно ярко", crowd:"few", crowdText:"Свободно", people:"—", outlets:"—", scene:"scene-green", sceneLabel:"КОВОРКИНГ", description:"Коворкинг для учёбы и совместной работы.", tag:"КОВОРКИНГ" },
-  { id:"busy", name:"Шумная зона", address:"Корпус 5", noise:"loud", noiseText:"Шумно", light:"medium", lightText:"Умеренно ярко", crowd:"busy", crowdText:"Многолюдно", people:"—", outlets:"—", scene:"scene-yellow", sceneLabel:"ОБЩАЯ ЗОНА", description:"Место, где можно посидеть и пообщаться. Обычно здесь много людей и шумно.", tag:"ОБЩАЯ ЗОНА" }
+  { id:"uchis", name:"Читальный зал «Учись!»", address:"Корпус 1 · помещение 1113", noise:"unknown", noiseText:"Нет данных", light:"unknown", lightText:"Нет данных", crowd:"unknown", crowdText:"Нет данных", people:"—", outlets:"—", scene:"scene-green", sceneLabel:"ЧИТАЛЬНЫЙ ЗАЛ", description:"Открытый читальный зал для бакалавров и младших курсов специалитета. Есть компьютерная зона.", tag:"ЧИТАЛЬНЫЙ ЗАЛ", availability:"Пн–пт · 10:00–19:00" },
+  { id:"masters", name:"Читальный зал магистратуры", address:"Корпус 1 · помещение 1247", noise:"unknown", noiseText:"Нет данных", light:"unknown", lightText:"Нет данных", crowd:"unknown", crowdText:"Нет данных", people:"—", outlets:"—", scene:"scene-blue", sceneLabel:"ЧИТАЛЬНЫЙ ЗАЛ", description:"Читальный зал для магистрантов и аспирантов. Есть компьютерная зона и Wi-Fi.", tag:"ЧИТАЛЬНЫЙ ЗАЛ", availability:"Пн–пт · 10:00–19:00" },
+  { id:"znai", name:"Библиоковоркинг «Знай!»", address:"Корпус 5 · помещение 5512", noise:"unknown", noiseText:"Нет данных", light:"unknown", lightText:"Нет данных", crowd:"unknown", crowdText:"Нет данных", people:"—", outlets:"—", scene:"scene-green", sceneLabel:"КОВОРКИНГ", description:"Пространство для индивидуальной работы, встреч и совместных занятий. Есть компьютеры, Wi-Fi и оборудование для мероприятий.", tag:"КОВОРКИНГ", availability:"Пн–пт · 10:00–19:00" },
+  { id:"busy", name:"Общая зона", address:"Корпус 5", noise:"loud", noiseText:"Шумно", light:"unknown", lightText:"Нет данных", crowd:"busy", crowdText:"Многолюдно", people:"—", outlets:"—", scene:"scene-yellow", sceneLabel:"ОБЩАЯ ЗОНА", description:"Место, где можно посидеть. По наблюдению организаторов, обычно здесь много людей.", tag:"ОБЩАЯ ЗОНА", availability:"—" }
+];
+
+const mapNames = { uchis:"Читальный зал «Учись!»", masters:"Читальный зал магистратуры", znai:"Библиоковоркинг «Знай!»", busy:"Общая зона" };nst cafes = [
+  {
+    id: "uppetit",
+    name: "UPPETIT",
+    address: "Аптекарский проспект, 5, стр. 1",
+    noise: "moderate",
+    noiseText: "Умеренно",
+    light: "medium",
+    lightText: "Умеренно ярко",
+    crowd: "few",
+    crowdText: "Свободно",
+    people: "9 из 22",
+    outlets: "4 розетки",
+    scene: "scene-coffee",
+    sceneLabel: "КОФЕ",
+    mapUrl: "https://yandex.com/maps/org/uppetit/73778546600/",
+    description: "Небольшое кафе рядом с университетом. В прототипе отмечено как место с умеренным уровнем шума и свободной посадкой.",
+    tag: "КОФЕ И ПАУЗА"
+  },
+  {
+    id: "volchek",
+    name: "Булочная Ф. Вольчека",
+    address: "Каменноостровский проспект, 50",
+    noise: "moderate",
+    noiseText: "Умеренно",
+    light: "medium",
+    lightText: "Умеренно ярко",
+    crowd: "medium",
+    crowdText: "Умеренно людно",
+    people: "14 из 24",
+    outlets: "2 розетки",
+    scene: "scene-bread",
+    sceneLabel: "БУЛОЧНАЯ",
+    mapUrl: "https://yandex.com/maps/org/bulochnaya_f_volcheka/244451750070/",
+    description: "Подойдёт для короткой остановки и перекуса. Загруженность и сенсорные характеристики здесь пока только примерные.",
+    tag: "ВЫПЕЧКА"
+  },
+  {
+    id: "khlebnik",
+    name: "Хлебник",
+    address: "Проспект Медиков, 9Б",
+    noise: "quiet",
+    noiseText: "Тихо",
+    light: "dim",
+    lightText: "Приглушённо",
+    crowd: "few",
+    crowdText: "Свободно",
+    people: "7 из 18",
+    outlets: "3 розетки",
+    scene: "scene-cake",
+    sceneLabel: "ПЕРЕКУС",
+    mapUrl: "https://yandex.com/maps/org/khlebnik/177758661969/",
+    description: "В демонстрационной разметке это более спокойное место с приглушённым светом.",
+    tag: "СПОКОЙНАЯ ПАУЗА"
+  },
+  {
+    id: "coffeebon",
+    name: "CoffeeBon",
+    address: "Аптекарский проспект, 2",
+    noise: "quiet",
+    noiseText: "Тихо",
+    light: "dim",
+    lightText: "Приглушённо",
+    crowd: "few",
+    crowdText: "Свободно",
+    people: "5 из 14",
+    outlets: "3 розетки",
+    scene: "scene-iced",
+    sceneLabel: "КОФЕ",
+    mapUrl: "https://yandex.com/maps/org/kofebon/194888534761/",
+    description: "Ещё одна точка рядом с ЛЭТИ. Значения атмосферы и свободных мест необходимо проверить на месте.",
+    tag: "КОФЕ"
+  }
+];
+
+const workspaces = [
+  { id:"uchis", name:"Читальный зал «Учись!»", address:"Корпус 1 · помещение 1113", noise:"unknown", noiseText:"Нет данных", light:"unknown", lightText:"Нет данных", crowd:"unknown", crowdText:"Нет данных", people:"—", outlets:"—", scene:"scene-green", sceneLabel:"ЧИТАЛЬНЫЙ ЗАЛ", description:"Открытый читальный зал для бакалавров и младших курсов специалитета. Есть компьютерная зона.", tag:"ЧИТАЛЬНЫЙ ЗАЛ", availability:"Пн–пт · 10:00–19:00" },
+  { id:"masters", name:"Читальный зал магистратуры", address:"Корпус 1 · помещение 1247", noise:"unknown", noiseText:"Нет данных", light:"unknown", lightText:"Нет данных", crowd:"unknown", crowdText:"Нет данных", people:"—", outlets:"—", scene:"scene-blue", sceneLabel:"ЧИТАЛЬНЫЙ ЗАЛ", description:"Читальный зал для магистрантов и аспирантов. Есть компьютерная зона и Wi-Fi.", tag:"ЧИТАЛЬНЫЙ ЗАЛ", availability:"Пн–пт · 10:00–19:00" },
+  { id:"znai", name:"Библиоковоркинг «Знай!»", address:"Корпус 5 · помещение 5512", noise:"unknown", noiseText:"Нет данных", light:"unknown", lightText:"Нет данных", crowd:"unknown", crowdText:"Нет данных", people:"—", outlets:"—", scene:"scene-green", sceneLabel:"КОВОРКИНГ", description:"Пространство для индивидуальной работы, встреч и совместных занятий. Есть компьютеры, Wi-Fi и оборудование для мероприятий.", tag:"КОВОРКИНГ", availability:"Пн–пт · 10:00–19:00" },
+  { id:"busy", name:"Общая зона", address:"Корпус 5", noise:"loud", noiseText:"Шумно", light:"unknown", lightText:"Нет данных", crowd:"busy", crowdText:"Многолюдно", people:"—", outlets:"—", scene:"scene-yellow", sceneLabel:"ОБЩАЯ ЗОНА", description:"Место, где можно посидеть. По наблюдению организаторов, обычно здесь много людей.", tag:"ОБЩАЯ ЗОНА", availability:"—" }
 ];
 
 const mapNames = { coworking:"Коворкинг", busy:"Шумная зона" };
 
 const pageNames = ["main", "cafes", "coworkings", "map", "chat", "about"];
 let selectedCafe = "uppetit";
-let selectedWorkspace = "coworking";
-let selectedMapPlace = "coworking";
+let selectedWorkspace = "znai";
+let selectedMapPlace = "uchis";
 
 const $ = (id) => document.getElementById(id);
 
@@ -136,9 +220,7 @@ function detailMarkup(place, type) {
     return '<h2>Нет совпадений</h2><p>Измени фильтры.</p>';
   }
 
-  const mapLink = type === "cafe"
-    ? `<a class="detail-link" href="${escapeHTML(place.mapUrl)}" target="_blank" rel="noopener noreferrer">На карте ↗</a>`
-    : '<a class="detail-link" href="#map">Схема кампуса ↗</a>';
+  const mapLink = type === "cafe" ? `<a class="detail-link" href="${escapeHTML(place.mapUrl)}" target="_blank" rel="noopener noreferrer">На карте ↗</a>` : '<a class="detail-link" href="#map">На карте ↗</a>';
 
   return `
     
@@ -150,6 +232,7 @@ function detailMarkup(place, type) {
       <div class="detail-fact"><small>Люди</small><b>${escapeHTML(place.crowdText)}</b></div>
       <div class="detail-fact"><small>Посетители</small><b>${escapeHTML(place.people)}</b></div>
       <div class="detail-fact"><small>Розетки</small><b>${escapeHTML(place.outlets)}</b></div>
+      ${place.availability && place.availability !== "—" ? `<div class="detail-fact"><small>Работа</small><b>${escapeHTML(place.availability)}</b></div>` : ""}
     </div>
     ${mapLink}
   `;
@@ -195,9 +278,10 @@ function renderMapSelection(id) {
   });
 
   $("mapSelected").innerHTML = `
-    
     <h3>${escapeHTML(place.name)}</h3>
+    <p>${escapeHTML(place.address)}</p>
     <p>${escapeHTML(place.description)}</p>
+    ${place.availability && place.availability !== "—" ? `<p><b>${escapeHTML(place.availability)}</b></p>` : ""}
     <div class="fact-row">
       ${factMarkup("Свет", place.lightText, "light")}
       ${factMarkup("Шум", place.noiseText, "noise")}
