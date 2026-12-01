@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Antic&family=Istok+Web:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=leti-header-2">
+  <link rel="stylesheet" href="styles.css?v=leti-graphics-1">
   <script src="chat-config.js"></script>
   <script src="app.js" defer></script>
 </head>
@@ -42,8 +42,8 @@
             <div class="art-yellow"></div>
             <div class="art-green"></div>
             <div class="art-grey"></div>
-            <div class="art-arrow">↘</div>
-            <div class="art-star">✳</div>
+            <div class="art-arrow" aria-hidden="true"></div>
+            <div class="art-star" aria-hidden="true"></div>
             <div class="art-triangle"></div>
             <div class="art-blue"></div>
             
@@ -53,39 +53,6 @@
         <div class="home-intro-row">
           <h2>Выбирай место<br>по своему настроению.</h2>
           <p>Свет · шум · загруженность.</p>
-        </div>
-
-        <div class="entry-grid">
-          <a class="entry-card entry-yellow" href="#cafes">
-            
-            <span class="entry-title">Кафе рядом</span>
-            <span class="entry-description">Перерыв, кофе и место для встречи.</span>
-            <span class="entry-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="entry-card entry-green" href="#coworkings">
-            
-            <span class="entry-title">Коворкинги</span>
-            <span class="entry-description">Тихо поработать или собраться вместе.</span>
-            <span class="entry-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="entry-card entry-white" href="#map">
-            
-            <span class="entry-title">Карта кампуса</span>
-            <span class="entry-description">Посмотри, где находятся пространства.</span>
-            <span class="entry-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="entry-card entry-blue" href="#chat">
-            
-            <span class="entry-title">Общий чат</span>
-            <span class="entry-description">Найди компанию для учёбы и досуга.</span>
-            <span class="entry-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="entry-card entry-grey" href="#about">
-            
-            <span class="entry-title">О проекте</span>
-            <span class="entry-description">Зачем мы создаём эту карту.</span>
-            <span class="entry-arrow" aria-hidden="true">↗</span>
-          </a>
         </div>
 
         <div class="home-bottom">
@@ -294,12 +261,12 @@
   </div>
 
   <nav class="bottom-nav" aria-label="Навигация по страницам">
-    <a class="nav-item is-active" href="#main" data-nav="main"><span class="nav-icon">⌂</span><span>Главная</span></a>
-    <a class="nav-item" href="#cafes" data-nav="cafes"><span class="nav-icon">☕</span><span>Кафе</span></a>
-    <a class="nav-item" href="#coworkings" data-nav="coworkings"><span class="nav-icon">▦</span><span>Места</span></a>
-    <a class="nav-item" href="#map" data-nav="map"><span class="nav-icon">⌖</span><span>Карта</span></a>
-    <a class="nav-item" href="#chat" data-nav="chat"><span class="nav-icon">↗</span><span>Чат</span></a>
-    <a class="nav-item" href="#about" data-nav="about"><span class="nav-icon">✳</span><span>О проекте</span></a>
+    <a class="nav-item is-active" href="#main" data-nav="main"><span class="nav-icon" aria-hidden="true"></span><span>Главная</span></a>
+    <a class="nav-item" href="#cafes" data-nav="cafes"><span class="nav-icon" aria-hidden="true"></span><span>Кафе</span></a>
+    <a class="nav-item" href="#coworkings" data-nav="coworkings"><span class="nav-icon" aria-hidden="true"></span><span>Места</span></a>
+    <a class="nav-item" href="#map" data-nav="map"><span class="nav-icon" aria-hidden="true"></span><span>Карта</span></a>
+    <a class="nav-item" href="#chat" data-nav="chat"><span class="nav-icon" aria-hidden="true"></span><span>Чат</span></a>
+    <a class="nav-item" href="#about" data-nav="about"><span class="nav-icon" aria-hidden="true"></span><span>О проекте</span></a>
   </nav>
 </body>
 </html>
