@@ -1115,3 +1115,151 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible {
   .brand-logo { width: 82px; }
   .brand { gap: 9px; }
 }
+
+
+/* Consistent geometric graphics across iOS, Android and desktop */
+.entry-grid { display: none !important; }
+.art-arrow, .art-star { font-size: 0; }
+.art-arrow {
+  width: 118px;
+  height: 118px;
+  top: 170px;
+  right: 12%;
+  color: transparent;
+  transform: none;
+}
+.art-arrow::before {
+  content: "";
+  position: absolute;
+  width: 94px;
+  height: 8px;
+  top: 55px;
+  left: 8px;
+  background: #8799ad;
+  transform: rotate(45deg);
+  transform-origin: center;
+}
+.art-arrow::after {
+  content: "";
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  top: 58px;
+  right: 4px;
+  border-right: 8px solid #8799ad;
+  border-bottom: 8px solid #8799ad;
+}
+.art-star {
+  width: 126px;
+  height: 126px;
+  top: 220px;
+  left: 34%;
+  transform: rotate(12deg);
+  background:
+    linear-gradient(#c3ccd5,#c3ccd5) center / 14px 100% no-repeat,
+    linear-gradient(#c3ccd5,#c3ccd5) center / 100% 14px no-repeat,
+    linear-gradient(45deg, transparent 46%, #c3ccd5 47% 53%, transparent 54%) center / 100% 100% no-repeat,
+    linear-gradient(-45deg, transparent 46%, #c3ccd5 47% 53%, transparent 54%) center / 100% 100% no-repeat;
+}
+.nav-icon {
+  display: block;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  font-size: 0;
+  line-height: 0;
+}
+.nav-item:nth-child(1) .nav-icon::before {
+  content: "";
+  position: absolute;
+  left: 3px; top: 7px;
+  width: 11px; height: 9px;
+  border: 1.7px solid currentColor;
+  border-top: 0;
+}
+.nav-item:nth-child(1) .nav-icon::after {
+  content: "";
+  position: absolute;
+  left: 3px; top: 2px;
+  width: 11px; height: 11px;
+  border-left: 1.7px solid currentColor;
+  border-top: 1.7px solid currentColor;
+  transform: rotate(45deg) scale(.72);
+}
+.nav-item:nth-child(2) .nav-icon::before {
+  content: "";
+  position: absolute;
+  left: 3px; top: 5px;
+  width: 10px; height: 10px;
+  border: 1.7px solid currentColor;
+  border-radius: 0 0 4px 4px;
+}
+.nav-item:nth-child(2) .nav-icon::after {
+  content: "";
+  position: absolute;
+  left: 13px; top: 7px;
+  width: 4px; height: 6px;
+  border: 1.7px solid currentColor;
+  border-left: 0;
+  border-radius: 0 5px 5px 0;
+}
+.nav-item:nth-child(3) .nav-icon::before {
+  content: "";
+  position: absolute;
+  inset: 2px 3px;
+  border: 1.7px solid currentColor;
+  background: linear-gradient(to right, transparent 45%, currentColor 46% 54%, transparent 55%), linear-gradient(to bottom, transparent 45%, currentColor 46% 54%, transparent 55%);
+}
+.nav-item:nth-child(4) .nav-icon::before {
+  content: "";
+  position: absolute;
+  left: 3px; top: 1px;
+  width: 11px; height: 11px;
+  border: 1.7px solid currentColor;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
+.nav-item:nth-child(4) .nav-icon::after {
+  content: "";
+  position: absolute;
+  left: 8px; top: 6px;
+  width: 3px; height: 3px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.nav-item:nth-child(5) .nav-icon::before {
+  content: "";
+  position: absolute;
+  left: 1px; top: 2px;
+  width: 14px; height: 11px;
+  border: 1.7px solid currentColor;
+  border-radius: 4px;
+}
+.nav-item:nth-child(5) .nav-icon::after {
+  content: "";
+  position: absolute;
+  left: 5px; bottom: 1px;
+  width: 5px; height: 5px;
+  border-left: 1.7px solid currentColor;
+  transform: skew(-30deg);
+}
+.nav-item:nth-child(6) .nav-icon::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1.7px solid currentColor;
+  border-radius: 50%;
+}
+.nav-item:nth-child(6) .nav-icon::after {
+  content: "";
+  position: absolute;
+  left: 8px; top: 5px;
+  width: 2px; height: 7px;
+  background: currentColor;
+  box-shadow: -3px 3px 0 -0.3px currentColor, 3px 3px 0 -0.3px currentColor;
+}
+@media (max-width: 700px) {
+  .art-arrow { top: 112px; right: 5%; transform: scale(.78); transform-origin: top right; }
+  .art-star { top: 142px; left: 35%; transform: scale(.72) rotate(12deg); transform-origin: top left; }
+}
