@@ -1118,7 +1118,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible {
 
 
 /* Consistent geometric graphics across iOS, Android and desktop */
-.entry-grid { display: none !important; }
+/* Homepage navigation cards remain visible. */
 .art-arrow, .art-star { font-size: 0; }
 .art-arrow {
   width: 118px;
@@ -1262,4 +1262,13 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible {
 @media (max-width: 700px) {
   .art-arrow { top: 112px; right: 5%; transform: scale(.78); transform-origin: top right; }
   .art-star { top: 142px; left: 35%; transform: scale(.72) rotate(12deg); transform-origin: top left; }
+}
+
+
+/* Remove the decorative dark-blue geometric composition from the home hero */
+.home-hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+.hero-art {
+  display: none !important;
 }
